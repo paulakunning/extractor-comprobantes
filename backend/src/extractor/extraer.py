@@ -1,0 +1,40 @@
+from pathlib import Path
+
+from google import genai
+
+from extractor.modelos import Comprobante
+
+cliente = genai.Client()
+MODELO = "gemini-3.5-flash-lite"
+INSTRUCCION = "Extraé los datos del comprobante. No inventes datos: si un dato no está, dejalo vacío."
+
+
+def extraer(ruta: Path) -> Comprobante:
+    # 1. Lo que cambia: el tipo de bloque y el mime_type, según la extensión del archivo.
+    if ruta.suffix == ".pdf":
+        tipo = "document"
+        mime_type = "application/pdf"
+    else:
+        tipo = "image"
+        mime_type = "image/jpeg"
+
+    # 2. Lo que se repite: la llamada, escrita una sola vez y usando esas variables.
+    respuesta = cliente.interactions.create(
+        model=MODELO,
+        system_instruction=INSTRUCCION,
+        input=[
+            {"type": "text", "text": "Extraé los datos de este comprobante."},
+            {"type": tipo, "data": ruta, "mime_type": mime_type},
+        ],
+        response_format={ "type": "text",
+                "mime_type": "application/json",  # que responda en JSON...
+                "schema": Comprobante.model_json_schema(),},
+        generation_config={"temperature": 0},
+    )
+
+    # 3. Convertir el texto en un Comprobante validado y devolverlo.
+    return Comprobante.model_validate_json(respuesta.output_text)  # de texto JSON a objeto validado
+
+
+print(extraer(Path("ejemplos/ticket-panaderia.jpg")))
+print(extraer(Path("ejemplos/ticket-ferreteria.pdf")))
