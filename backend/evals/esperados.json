@@ -1,0 +1,102 @@
+[
+  {
+    "archivo": "01-kiosco.jpg",
+    "esperado": {
+      "numero": "0001-00045210",
+      "fecha": "2026-11-12",
+      "comercio": "KIOSCO EL PASO",
+      "total": 4400.0,
+      "metodo_pago": "Efectivo"
+    }
+  },
+  {
+    "archivo": "02-lavanderia.pdf",
+    "esperado": {
+      "numero": "0004-00001288",
+      "fecha": "2026-11-08",
+      "comercio": "LAVANDERÍA BURBUJAS",
+      "total": 13500.0,
+      "metodo_pago": "Tarjeta de crédito"
+    }
+  },
+  {
+    "archivo": "03-verduleria-sin-numero.jpg",
+    "esperado": {
+      "numero": null,
+      "fecha": "2026-11-13",
+      "comercio": "VERDULERÍA LA HUERTA",
+      "total": 8000.0,
+      "metodo_pago": "Efectivo"
+    }
+  },
+  {
+    "archivo": "04-optica-sin-pago.pdf",
+    "esperado": {
+      "numero": "0002-00000731",
+      "fecha": "2026-11-06",
+      "comercio": "ÓPTICA VISIÓN CLARA",
+      "total": 10700.0,
+      "metodo_pago": null
+    }
+  },
+  {
+    "archivo": "05-pizzeria-torcida.jpg",
+    "esperado": {
+      "numero": "0003-00015602",
+      "fecha": "2026-11-15",
+      "comercio": "PIZZERÍA LA ESQUINA",
+      "total": 24500.0,
+      "metodo_pago": "Tarjeta de débito"
+    }
+  },
+  {
+    "archivo": "06-heladeria-descuento.pdf",
+    "esperado": {
+      "numero": "0001-00007744",
+      "fecha": "2026-11-16",
+      "comercio": "HELADERÍA POLO NORTE",
+      "total": 22140.0,
+      "metodo_pago": "Mercado Pago (QR)"
+    }
+  },
+  {
+    "archivo": "07-carniceria-fecha-escrita.jpg",
+    "esperado": {
+      "numero": "0002-00030019",
+      "fecha": "2026-11-07",
+      "comercio": "CARNICERÍA EL NOVILLO",
+      "total": 26300.0,
+      "metodo_pago": "Efectivo"
+    }
+  },
+  {
+    "archivo": "08-bazar-sin-decimales.pdf",
+    "esperado": {
+      "numero": "0001-00002210",
+      "fecha": "2026-11-09",
+      "comercio": "BAZAR LA TETERA",
+      "total": 15300.0,
+      "metodo_pago": "Transferencia"
+    }
+  },
+  {
+    "archivo": "09-vivero-sin-numero-ni-pago.jpg",
+    "esperado": {
+      "numero": null,
+      "fecha": "2026-11-11",
+      "comercio": "VIVERO LAS ROSAS",
+      "total": 11600.0,
+      "metodo_pago": null
+    }
+  },
+  {
+    "archivo": "10-tintoreria-cuotas.pdf",
+    "esperado": {
+      "numero": "0005-00010032",
+      "fecha": "2026-11-14",
+      "comercio": "TINTORERÍA ALBA",
+      "total": 128450.5,
+      "metodo_pago": "Tarjeta de crédito (3 cuotas)"
+    }
+  }
+]
