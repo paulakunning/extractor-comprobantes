@@ -3,13 +3,14 @@ from pathlib import Path
 from google import genai
 
 from extractor.modelos import Comprobante
+from extractor.costos import calcular_costo
 
 cliente = genai.Client()
 MODELO = "gemini-3.5-flash-lite"
 INSTRUCCION = "Extraé los datos del comprobante. No inventes datos: si un dato no está, dejalo vacío."
 
 
-def extraer(ruta: Path) -> Comprobante:
+def extraer(ruta: Path) -> tuple[Comprobante, float]:
     # 1. Lo que cambia: el tipo de bloque y el mime_type, según la extensión del archivo.
     if ruta.suffix == ".pdf":
         tipo = "document"
@@ -31,10 +32,13 @@ def extraer(ruta: Path) -> Comprobante:
                 "schema": Comprobante.model_json_schema(),},
         generation_config={"temperature": 0},
     )
+    uso = respuesta.usage
+    costo = calcular_costo(MODELO, uso.total_input_tokens, uso.total_output_tokens, uso.total_thought_tokens)
+    comprobante = Comprobante.model_validate_json(respuesta.output_text) 
 
     # 3. Convertir el texto en un Comprobante validado y devolverlo.
-    return Comprobante.model_validate_json(respuesta.output_text)  # de texto JSON a objeto validado
+    return comprobante, costo
 
-
-print(extraer(Path("ejemplos/ticket-panaderia.jpg")))
-print(extraer(Path("ejemplos/ticket-ferreteria.pdf")))
+if __name__ == "__main__":
+    print(extraer(Path("ejemplos/ticket-panaderia.jpg")))
+    print(extraer(Path("ejemplos/ticket-ferreteria.pdf")))  
