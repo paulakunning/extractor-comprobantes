@@ -2,6 +2,7 @@
 # Para usar otro modelo, se agrega una línea acá; el resto del código no cambia.
 PRECIOS = {
     "gemini-3.5-flash-lite": {"entrada": 0.30, "salida": 2.50},
+    "gemini-3.1-flash-lite": {"entrada": 0.25, "salida": 1.50},
 }
 
 

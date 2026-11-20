@@ -21,15 +21,16 @@ for caso in casos:
     esperado = caso["esperado"]
 
     for campo in CAMPOS:
-        if ...:  # hueco 1: ¿cuándo cuenta como acierto?
+        if obtenido[campo] == esperado[campo]:
             aciertos[campo] += 1
         else:
             print(f"  ✗ {caso['archivo']} · {campo}: esperaba {esperado[campo]}, llegó {obtenido[campo]}")
 
-    ...  # hueco 2: sumá el costo y los segundos de este caso a los totales
+    costo_total += costo
+    segundos_total += segundos
 
 print("\nPrecisión por campo:")
 for campo in CAMPOS:
     print(f"  {campo}: {aciertos[campo]}/{len(casos)}")
-print(f"Costo promedio: USD {...:.6f}")  # hueco 3: el promedio, acá y en la línea de abajo
-print(f"Tiempo promedio: {...:.1f} s")
+print(f"Costo promedio: USD {costo_total / len(casos):.6f}")
+print(f"Tiempo promedio: {segundos_total / len(casos):.1f} s")

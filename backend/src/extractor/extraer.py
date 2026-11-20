@@ -6,8 +6,8 @@ from extractor.modelos import Comprobante
 from extractor.costos import calcular_costo
 
 cliente = genai.Client()
-MODELO = "gemini-3.5-flash-lite"
-INSTRUCCION = "Extraé los datos del comprobante. No inventes datos: si un dato no está, dejalo vacío."
+MODELO = "gemini-3.1-flash-lite"
+INSTRUCCION = "Extraé los datos del comprobante. No inventes datos: si un dato no está en el comprobante, devolvé null en ese campo."
 
 
 def extraer(ruta: Path) -> tuple[Comprobante, float]:
