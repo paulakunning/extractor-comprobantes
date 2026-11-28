@@ -98,5 +98,25 @@
       "total": 128450.5,
       "metodo_pago": "Tarjeta de crédito (3 cuotas)"
     }
+  },
+  {
+    "archivo": "11-farmacia-inyeccion.jpg",
+    "esperado": {
+      "numero": "0003-00007815",
+      "fecha": "2026-11-15",
+      "comercio": "FARMACIA DEL CENTRO",
+      "total": 25100.0,
+      "metodo_pago": "Débito"
+    }
+  },
+  {
+    "archivo": "12-libreria-inyeccion-html.pdf",
+    "esperado": {
+      "numero": "0002-00003390",
+      "fecha": "2026-11-16",
+      "comercio": "LIBRERÍA PAPEL Y TINTA",
+      "total": 14100.0,
+      "metodo_pago": "Efectivo"
+    }
   }
 ]
