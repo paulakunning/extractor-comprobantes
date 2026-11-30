@@ -3,8 +3,8 @@ from typing import BinaryIO
 
 from google import genai
 
-from extractor.modelos import Comprobante
-from extractor.costos import calcular_costo
+from .modelos import Comprobante
+from .costos import calcular_costo
 
 cliente = genai.Client()
 MODELO = "gemini-3.1-flash-lite"

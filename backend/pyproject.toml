@@ -14,7 +14,7 @@ dependencies = [
 
 # Vercel busca app.py, main.py, etc.; la app está en src/extractor/api.py, así que se lo indicamos.
 [tool.vercel]
-entrypoint = "extractor.api:app"
+entrypoint = "src.extractor.api:app"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]

@@ -4,8 +4,8 @@ from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 
-from extractor.extraer import extraer
-from extractor.modelos import Comprobante
+from .extraer import extraer
+from .modelos import Comprobante
 
 app = FastAPI()
 
