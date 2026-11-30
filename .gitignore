@@ -11,3 +11,6 @@ wheels/
 
 # Secretos (API keys)
 .env
+
+# Vercel (carpeta que crea "vercel link")
+.vercel

@@ -45,7 +45,7 @@ export function Extractor() {
       <form onSubmit={enviar} className="space-y-6">
         <div className="space-y-2.5">
           <label htmlFor="archivo" className="block text-sm font-semibold tracking-wide text-on-surface uppercase">
-            Comprobante (PDF, JPG o PNG, hasta 5 MB)
+            Comprobante (PDF, JPG o PNG, hasta 4 MB)
           </label>
 
           {/* has-focus-visible: el input es invisible, así que el anillo de foco se dibuja en la zona que lo contiene. */}
@@ -77,7 +77,7 @@ export function Extractor() {
                   </span>{" "}
                   o arrastrá acá
                 </p>
-                <p className="mt-0.5 text-xs text-on-surface-variant">Formatos admitidos: PDF, JPG o PNG (máx. 5 MB)</p>
+                <p className="mt-0.5 text-xs text-on-surface-variant">Formatos admitidos: PDF, JPG o PNG (máx. 4 MB)</p>
               </div>
             </div>
           </div>
