@@ -56,6 +56,11 @@ export function Guardados() {
     URL.revokeObjectURL(url);
   }
 
+  function borrarTodos() {
+    // confirm es nativo: accesible con teclado y lector de pantalla, sin armar un modal propio.
+    if (window.confirm(`¿Borrar los ${items.length} comprobantes guardados?`)) cambiar(() => []);
+  }
+
   return (
     <section aria-labelledby="titulo-guardados" className="space-y-4 border-t border-white/10 pt-6">
       <div className="flex items-baseline justify-between gap-3">
@@ -100,17 +105,26 @@ export function Guardados() {
         ))}
       </ul>
 
-      <button
-        type="button"
-        onClick={descargar}
-        aria-disabled={elegidos.length === 0}
-        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-primary/30 bg-surface-container-highest/60 px-6 py-3 font-semibold text-primary transition-all hover:border-primary/60 hover:bg-surface-container-highest aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
-      >
-        <svg aria-hidden className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-        </svg>
-        Descargar CSV ({elegidos.length})
-      </button>
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={descargar}
+          aria-disabled={elegidos.length === 0}
+          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-primary/30 bg-surface-container-highest/60 px-6 py-3 font-semibold text-primary transition-all hover:border-primary/60 hover:bg-surface-container-highest aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+        >
+          <svg aria-hidden className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Descargar CSV ({elegidos.length})
+        </button>
+        <button
+          type="button"
+          onClick={borrarTodos}
+          className="cursor-pointer rounded-xl px-4 py-3 text-sm font-medium text-on-surface-variant transition-colors hover:bg-error-container/20 hover:text-error"
+        >
+          Borrar todos
+        </button>
+      </div>
     </section>
   );
 }

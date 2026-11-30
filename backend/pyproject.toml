@@ -1,8 +1,7 @@
 [project]
 name = "extractor"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "API que extrae los datos de un comprobante (foto o PDF) con Gemini y los devuelve validados con Pydantic."
 authors = [
     { name = "Paula Kunning", email = "paulakunning@gmail.com" }
 ]
@@ -12,9 +11,6 @@ dependencies = [
     "google-genai>=3.6.1",
     "pydantic>=2.14.4",
 ]
-
-[project.scripts]
-extractor = "extractor:main"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
