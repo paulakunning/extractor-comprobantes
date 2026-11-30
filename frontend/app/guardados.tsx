@@ -56,9 +56,20 @@ export function Guardados() {
     URL.revokeObjectURL(url);
   }
 
+  // Antes de que desaparezca el botón que tiene el foco, el foco pasa al botón de borrar de al lado; si no queda
+  // ninguno, al selector de archivo. Así quien usa teclado o lector de pantalla no queda en la nada.
+  function borrar(id: string, boton: HTMLButtonElement) {
+    const botones = [...boton.closest("ul")!.querySelectorAll("button")];
+    const indice = botones.indexOf(boton);
+    (botones[indice + 1] ?? botones[indice - 1] ?? document.getElementById("archivo"))?.focus();
+    cambiar((todos) => todos.filter((otro) => otro.id !== id));
+  }
+
   function borrarTodos() {
     // confirm es nativo: accesible con teclado y lector de pantalla, sin armar un modal propio.
-    if (window.confirm(`¿Borrar los ${items.length} comprobantes guardados?`)) cambiar(() => []);
+    if (!window.confirm(`¿Borrar los ${items.length} comprobantes guardados?`)) return;
+    document.getElementById("archivo")?.focus();
+    cambiar(() => []);
   }
 
   return (
@@ -94,7 +105,7 @@ export function Guardados() {
             <button
               type="button"
               aria-label={`Borrar ${item.comercio}`}
-              onClick={() => cambiar((todos) => todos.filter((otro) => otro.id !== item.id))}
+              onClick={(evento) => borrar(item.id, evento.currentTarget)}
               className="shrink-0 cursor-pointer rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-error"
             >
               <svg aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
