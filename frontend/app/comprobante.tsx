@@ -1,3 +1,6 @@
+import { Copiar } from "./copiar";
+import { fechaCorta, NO_FIGURA, totalEnPesos } from "./formatos";
+
 // La misma forma que el modelo Comprobante de Pydantic en el backend.
 export type Comprobante = {
   numero: string | null;
@@ -8,9 +11,8 @@ export type Comprobante = {
 };
 
 export function ResultadoComprobante({ comprobante }: { comprobante: Comprobante }) {
-  // JS lee "2026-11-15" como medianoche en UTC: sin timeZone "UTC", en Argentina mostraría el 14.
-  const fecha = new Date(comprobante.fecha).toLocaleDateString("es-AR", { timeZone: "UTC" });
-  const total = comprobante.total.toLocaleString("es-AR", { style: "currency", currency: "ARS" });
+  const fecha = fechaCorta(comprobante.fecha);
+  const total = totalEnPesos(comprobante.total);
 
   return (
     <section aria-labelledby="titulo-resultado" className="space-y-4 border-t border-white/10 pt-4">
@@ -36,6 +38,8 @@ export function ResultadoComprobante({ comprobante }: { comprobante: Comprobante
         </div>
         <Fila nombre="Método de pago" valor={comprobante.metodo_pago} />
       </dl>
+
+      <Copiar comprobante={comprobante} />
     </section>
   );
 }
@@ -46,7 +50,7 @@ function Fila({ nombre, valor, className = "" }: { nombre: string; valor: string
       <dt className="text-on-surface-variant">{nombre}</dt>
       {/* Con {} React escapa el texto: si el modelo devuelve "<img ...>", se ve como letras, no se ejecuta. */}
       {valor === null ? (
-        <dd className="text-right text-on-surface-variant italic">No figura</dd>
+        <dd className="text-right text-on-surface-variant italic">{NO_FIGURA}</dd>
       ) : (
         <dd className={`text-right font-medium text-on-surface ${className}`}>{valor}</dd>
       )}

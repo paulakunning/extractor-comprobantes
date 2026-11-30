@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ResultadoComprobante, type Comprobante } from "./comprobante";
+import { guardar, Guardados } from "./guardados";
 
 // shortcut: sin variable de entorno apunta al backend local; al desplegar se define NEXT_PUBLIC_API_URL.
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -31,6 +32,7 @@ export function Extractor() {
         return;
       }
       setComprobante(datos);
+      guardar(datos);
     } catch {
       setError("No se pudo procesar el comprobante. Probá de nuevo en un rato.");
     } finally {
@@ -132,6 +134,9 @@ export function Extractor() {
         )}
         {comprobante && <ResultadoComprobante comprobante={comprobante} />}
       </section>
+
+      {/* Fuera de la región aria-live: si no, cada cambio en la lista se leería entera. */}
+      <Guardados />
     </div>
   );
 }
