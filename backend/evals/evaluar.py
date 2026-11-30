@@ -1,4 +1,5 @@
 import json
+import mimetypes
 import time
 from pathlib import Path
 
@@ -13,8 +14,10 @@ costo_total = 0
 segundos_total = 0
 
 for caso in casos:
+    ruta = CARPETA / "casos" / caso["archivo"]
+    mime_type, _ = mimetypes.guess_type(ruta)  # ".pdf" → "application/pdf", ".jpg" → "image/jpeg"
     inicio = time.perf_counter()  # como performance.now() en JS
-    comprobante, costo = extraer(CARPETA / "casos" / caso["archivo"])
+    comprobante, costo = extraer(ruta, mime_type)
     segundos = time.perf_counter() - inicio
 
     obtenido = comprobante.model_dump(mode="json")  # de Comprobante a diccionario, con la fecha como texto

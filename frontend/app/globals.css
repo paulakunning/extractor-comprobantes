@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Colores del diseño de Stitch: solo los que se usan. */
+@theme {
+  --color-background: #040e21;
+  --color-surface-container-low: #071328;
+  --color-surface-container: #0c1931;
+  --color-surface-container-high: #111f39;
+  --color-surface-container-highest: #162541;
+  --color-on-surface: #dce5ff;
+  --color-on-surface-variant: #a1abc4;
+  --color-outline-variant: #3e485e;
+  --color-primary: #7bd1fa;
+  --color-primary-dim: #6cc3eb;
+  --color-on-primary-container: #002635;
+  --color-secondary: #b1ddf7;
+  --color-secondary-container: #1c4c60;
+  --color-error: #ff716c;
+  --color-error-container: #9f0519;
+  --color-on-error-container: #ffa8a3;
+
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+/* Las fuentes las carga next/font en layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-headline: var(--font-anton);
+}
+
+/* Tema oscuro también para los controles nativos (barra de scroll, selector de archivos). */
+:root {
+  color-scheme: dark;
+  background: var(--color-background);
+}
+
+/* Anillo de foco visible en todo lo interactivo (WCAG 2.4.7). */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Fondo con brillo "glaciar" del diseño, en una capa fija: si va en el body, se corta y se repite al hacer scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(123 209 250 / 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 85% 30%, rgb(81 170 210 / 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 15% 70%, rgb(28 76 96 / 0.15) 0%, transparent 60%),
+    var(--color-background);
+}
